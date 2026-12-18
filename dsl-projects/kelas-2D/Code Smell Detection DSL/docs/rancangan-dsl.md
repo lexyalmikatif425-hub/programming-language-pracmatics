@@ -5,8 +5,7 @@
 | Item | Isi |
 |---|---|
 | Nama DSL | Code Smell Detection DSL|
-| Nama Kelompok | _[isi nama kelompok]_ |
-| Anggota Kelompok | _[nama lengkap - NIM]_ |
+| Anggota Kelompok | Iyantona Ariesta Putra_251524106, Lexy Almika_251524109 |
 | Kelas | 2D |
 | Topik DSL | Mengidentifikasi indikasi code smell seperti Long Method, Large Class, dan Duplicate Code |
 
@@ -37,7 +36,7 @@ Pemeriksaan smell secara manual memakan waktu dan bergantung pada penilaian subj
 
 | Peran | Acuan | Digunakan untuk |
 |---|---|---|
-| **Utama** | Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley. Bab 3 "Bad Smells in Code". (Edisi pertama: Fowler & Beck, 1999.) | Definisi dan karakteristik Long Function/Method, Large Class, dan Duplicated Code |
+| **Utama** | Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley. Bab 3 "Bad Smells in Code". (Edisi kedua: Fowler & Beck, 1999.) | Definisi dan karakteristik Long Function/Method, Large Class, dan Duplicated Code |
 
 ### 3.2 Ruang Lingkup Acuan
 Fowler mendefinisikan *bad smells* sebagai indikasi bahwa kode perlu di-refactor. Daftar smell dalam acuan cukup banyak, tetapi DSL ini hanya mencakup tiga smell yang termasuk dalam topik tugas, yaitu Long Method, Large Class, dan Duplicate Code.
@@ -127,8 +126,6 @@ _(Contoh ini akan disesuaikan dengan hasil implementasi sebenarnya.)_
 
 ## 5. Grammar DSL
 
-Draf grammar (format Lark). Versi terbaru berada di `grammar.lark`.
-
 ```lark
 start: config? class_decl+
 
@@ -190,9 +187,9 @@ STRING: /"[^"]*"/
 
 | Key config | Fungsi | Nilai bawaan (usulan) |
 |---|---|---|
-| `max_method_statements` | Batas jumlah statement per method | _[tetapkan, mis. 20; rujuk Martin/PMD]_ |
-| `max_class_members` | Batas jumlah anggota (field + method) per class | _[tetapkan, mis. 10; rujuk PMD/SonarQube]_ |
-| `min_duplicate_statements` | Jumlah minimal statement berurutan yang dianggap duplikat | _[tetapkan, mis. 3]_ |
+| `max_method_statements` | Batas jumlah statement per method |  |
+| `max_class_members` | Batas jumlah anggota (field + method) per class |  |
+| `min_duplicate_statements` | Jumlah minimal statement berurutan yang dianggap duplikat |  |
 
 
 ### 6.3 Rules Deteksi Code Smell
@@ -254,19 +251,10 @@ Rencana kategori test case:
 
 _(Akan dilengkapi setelah implementasi dan pengujian selesai.)_
 
-Keterbatasan yang sudah diketahui:
-- DSL hanya memodelkan struktur kode yang disederhanakan, bukan bahasa pemrograman nyata.
-- Deteksi duplikat bersifat tekstual (kesamaan statement setelah normalisasi), belum mencakup duplikat dengan variasi nama variabel.
-- Ambang batas bersifat kontekstual dan perlu disesuaikan dengan kebutuhan tim.
-
 ---
 
 ## 10. Referensi
 
 1. Fowler, M. (2018). *Refactoring: Improving the Design of Existing Code* (2nd ed.). Addison-Wesley.
 2. Fowler, M., & Beck, K. (1999). *Refactoring: Improving the Design of Existing Code*. Addison-Wesley. (Bab "Bad Smells in Code")
-3. Martin, R. C. (2008). *Clean Code: A Handbook of Agile Software Craftsmanship*. Prentice Hall.
-4. Marinescu, R. (2004). Detection Strategies: Metrics-Based Rules for Detecting Design Flaws. *Proceedings of the 20th IEEE International Conference on Software Maintenance (ICSM)*.
-5. PMD Documentation: _[tambahkan tautan ke rule yang dipakai]_
-6. SonarQube Documentation: _[tambahkan tautan ke rule yang dipakai]_
-7. Lark Parsing Toolkit Documentation: https://lark-parser.readthedocs.io
+3. Lark Parsing Toolkit Documentation: https://lark-parser.readthedocs.io
